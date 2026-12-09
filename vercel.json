@@ -14,6 +14,10 @@
         {
            "key": "Cross-Origin-Resource-Policy",
            "value": "cross-origin"
+        },
+        {
+           "key": "Content-Security-Policy",
+           "value": "frame-ancestors *"
         }
         ]
      },
