@@ -3,7 +3,8 @@ import * as pgnutil from "./pgn.js";
 import * as ffishlib from "./ffish.js";
 import * as fairyview from "./fairyview.js";
 
-const params = new URLSearchParams(window.location.search);
+const fake_url = new URL(window.location.href.replace("#", "?"));
+const params = new URLSearchParams(fake_url.search);
 const variants_ini_raw=params.get("ini");
 const PGN_raw=params.get("pgn");
 const CSS_raw=params.get("css");

@@ -103,7 +103,7 @@ function main()
             bool_options.push(allowdrawing.checked?"1":"0");
             queries.append("bol",bool_options.join(""));
 
-            let link=`${domain.value}?${queries.toString()}`;
+            let link=`${domain.value}#${queries.toString()}`;
             linktext.textContent=link;
             linktext.href=link;
             iframecode.textContent=`<iframe src="${link}" width="800" height="600"></iframe>`;
@@ -117,7 +117,7 @@ function main()
             }
         };
         cssexample.onclick=()=>{
-            css.value=":root {\n --text-color: #ccc;\n --bg-color: #333;\n --title-text-color: #fff;\n --title-bg-color: #444;\n --viewer-non-mainline-bg-color: #666;\n --branch-move-hover-color: #888;\n --border-color: #888;\n --button-active-text-color: #000;\n --button-active-color: #629924;\n --menu-color: #000;\n --menu-active-text-color: #eee;\n --menu-active-color: #555;\n --menu-hr-color: #666;\n --button-clicked-text-color: #555;\n --button-clicked-color: #eee;\n}";
+            css.value=":root {\n  color-scheme: dark;\n  --bg: #15171b;\n  --surface: #1e2126;\n  --surface2: #262a30;\n  --border: #2d3138;\n  --border2: #3a3f47;\n  --text: #ecebe6;\n  --muted: #9c9a92;\n  --faint: #6b6a64;\n  --accent: #4fb6c1;\n  --accent-hover: #63c4ce;\n  --accent-ink: #0f1c1e;\n  --accent-soft: #1d3336;\n  --accent-soft2: #26474b;\n  --good: #5fb573;\n  --bad: #e06a52;\n  --warn: #d9a03a;\n  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);\n}";
         };
         iniexample.onclick=()=>{
             ini.value="[tictactoe]\nmaxRank = 3\nmaxFile = 3\nimmobile = p\nstartFen = 3/3/3[PPPPPpppp] w - - 0 1\npieceDrops = true\ndoubleStep = false\ncastling = false\nstalemateValue = draw\nimmobilityIllegal = false\nconnectN = 3";
