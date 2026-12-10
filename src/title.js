@@ -43,6 +43,9 @@ export class TitleWidget
         this.GoToEventSite=document.createElement("a");
         this.GoToEventSite.classList.add("menu-element");
         this.GoToEventSite.textContent="Go to site of this game";
+        this.OpenAnalysisBoard = document.createElement("a");
+        this.OpenAnalysisBoard.classList.add("menu-element");
+        this.OpenAnalysisBoard.textContent = "Open analysis board";
         this.GenerateNewLink=document.createElement("a");
         this.GenerateNewLink.classList.add("menu-element");
         this.GenerateNewLink.textContent="Create a PGN viewer of a new game"
@@ -57,6 +60,7 @@ export class TitleWidget
         this.Menu.appendChild(this.SaveINI);
         // this.Menu.appendChild(this.SaveImage);
         this.Menu.appendChild(this.GoToEventSite);
+        this.Menu.appendChild(this.OpenAnalysisBoard);
         this.Menu.appendChild(document.createElement("hr"));
         this.Menu.appendChild(this.GenerateNewLink);
         this.Menu.appendChild(this.GoToGithub);
@@ -222,5 +226,24 @@ export class TitleWidget
             throw TypeError();
         }
         this.FlipBoardButton.onclick=Callback;
+    }
+
+    SetAnalysisBoardURL(BoardURL) {
+        if (typeof BoardURL != "string") {
+            throw TypeError();
+        }
+        try {
+            const url = new URL(BoardURL);
+            if (url.protocol === "http:" || url.protocol === "https:") {
+                this.OpenAnalysisBoard.href = BoardURL;
+            }
+            else {
+                this.Menu.removeChild(this.OpenAnalysisBoard);
+                this.OpenAnalysisBoard = null;
+            }
+        } catch (err) {
+            this.Menu.removeChild(this.OpenAnalysisBoard);
+            this.OpenAnalysisBoard = null;
+        }
     }
 }

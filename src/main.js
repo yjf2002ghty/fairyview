@@ -2,6 +2,7 @@ import * as queryutil from "./decompression.js";
 import * as pgnutil from "./pgn.js";
 import * as ffishlib from "./ffish.js";
 import * as fairyview from "./fairyview.js";
+import * as fairyground from "./fairyground.js";
 
 const fake_url = new URL(window.location.href.replace("#", "?"));
 const params = new URLSearchParams(fake_url.search);
@@ -33,6 +34,7 @@ function AfterInitialization()
     config.MouseScrollToMove=scroll_to_move;
     config.AllowDrawingsOnBoard=allow_drawing;
     config.UseCustomGraphics = use_custom_graphics;
+    config.AnalysisBoardURL = fairyground.GetFairygroundLink();
     let fairyviewcontainer=document.createElement("div");
     fairyviewcontainer.classList.add("fairyview-container");
     document.body.appendChild(fairyviewcontainer);
@@ -59,6 +61,8 @@ function AfterInitialization()
     queryutil.Free();
     // Free PGN library as we no longer use it.
     pgnutil.Free();
+    // Free Fairyground library as we no longer use it.
+    fairyground.Free();
 }
 
 function main()

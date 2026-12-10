@@ -31,6 +31,7 @@ export class FairyViewConfig
         this.AllowDrawingsOnBoard=true;
         this.MoveHistoryStyle=0;
         this.UseCustomGraphics = false;
+        this.AnalysisBoardURL = "";
     }
 
     destructor() {}
@@ -196,6 +197,7 @@ export class FairyView
             }
         });
         this.TitleWidget.SetEventSite(site);
+        this.TitleWidget.SetAnalysisBoardURL(Config.AnalysisBoardURL);
         if (Config.MouseScrollToMove)
         {
             this.ChessgroundWidget.SetBoardOnWheelEventCallback((event,num)=>{
