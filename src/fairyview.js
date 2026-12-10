@@ -30,6 +30,7 @@ export class FairyViewConfig
         this.MouseScrollToMove=true;
         this.AllowDrawingsOnBoard=true;
         this.MoveHistoryStyle=0;
+        this.UseCustomGraphics = false;
     }
 
     destructor() {}
@@ -143,7 +144,7 @@ export class FairyView
 
         this.TitleWidget=new titlewidget.TitleWidget(this.TitleContainer);
         this.GameInformationWidget=new gameinfowidget.GameInformationWidget(this.GameInformationContainer);
-        this.ChessgroundWidget=new chessgroundwidget.ChessgroundWidget(this.ChessgroundContainer,this.FEN,ffishlib.ffish.capturesToHand(this.Variant),dimensions.width,dimensions.height,Config.Coordinate,Config.AllowDrawingsOnBoard);
+        this.ChessgroundWidget=new chessgroundwidget.ChessgroundWidget(this.ChessgroundContainer,this.FEN,ffishlib.ffish.capturesToHand(this.Variant),dimensions.width,dimensions.height,Config.Coordinate,Config.AllowDrawingsOnBoard, Config.UseCustomGraphics);
         this.ViewerWidget=new viewerwidget.ViewerWidget(this.ViewerContainer,Config.ShowMoveHistory);
         // this.ChessgroundThemeDetector=new themeutil.ChessgroundThemeDetector(this.ChessgroundThemeDetectorContainer);
         if (!this.ViewerWidget.UpdateMoveListFromPGN(pgn.moves,this.Variant,this.FEN,this.Is960,this.GameResult,ffishlib.ffishnotationobjects[Config.Notation],Config.MoveHistoryStyle?true:false,

@@ -16,7 +16,7 @@ const move_history_mode=params.get("mov");
 const bool_options_raw=params.get("bol");
 
 let variants_ini="",PGN="",notation_index=1,coordinate_index=0,initial_half_move=-1,orientation=0,move_history_style=0;
-let show_title=true,show_viewer=true,show_move_history=true,show_game_information=true;
+let show_title=true,show_viewer=true,show_move_history=true,show_game_information=true, use_custom_graphics = false;
 let press_to_move=true,scroll_to_move=true,allow_drawing=true;
 var FairyViewInstance;
 let start_time=Date.now();
@@ -32,6 +32,7 @@ function AfterInitialization()
     config.KeyPressToMove=press_to_move;
     config.MouseScrollToMove=scroll_to_move;
     config.AllowDrawingsOnBoard=allow_drawing;
+    config.UseCustomGraphics = use_custom_graphics;
     let fairyviewcontainer=document.createElement("div");
     fairyviewcontainer.classList.add("fairyview-container");
     document.body.appendChild(fairyviewcontainer);
@@ -121,7 +122,7 @@ function main()
         }
         if (bool_options_raw)
         {
-            if (bool_options_raw.length!=7)
+            if (bool_options_raw.length!=8)
             {
                 throw Error();
             }
@@ -152,6 +153,9 @@ function main()
             if (bool_options_raw[6]=="0")
             {
                 allow_drawing=false;
+            }
+            if (bool_options_raw[7] == "1") {
+                use_custom_graphics = true;
             }
         }
     }

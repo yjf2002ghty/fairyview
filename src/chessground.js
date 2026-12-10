@@ -36,6 +36,9 @@ function highlightMoveOnBoard(moveturns, chessground, moves, colors, notepositio
         else if (color == "green") {
             notecolor = "#15781b";
         }
+        else if (color == "white") {
+            notecolor = "#ffffff";
+        }
         else {
             notecolor = "#000000";
         }
@@ -204,11 +207,11 @@ function highlightMoveOnBoard(moveturns, chessground, moves, colors, notepositio
 }
 
 export class ChessgroundWidget {
-    constructor(ContainerDivision, InitialFEN, IsCaptureToHand, BoardWidth, BoardHeight, CoordinateNotation, AllowDrawingsOnBoard) {
+    constructor(ContainerDivision, InitialFEN, IsCaptureToHand, BoardWidth, BoardHeight, CoordinateNotation, AllowDrawingsOnBoard, UseCustomGraphics) {
         if (!(ContainerDivision instanceof HTMLDivElement)) {
             throw TypeError("Invalid container element. Container must be a <div> element.");
         }
-        if (typeof InitialFEN != "string" || typeof IsCaptureToHand != "boolean" || typeof BoardWidth != "number" || typeof BoardHeight != "number" || typeof CoordinateNotation!="number" || typeof AllowDrawingsOnBoard!="boolean") {
+        if (typeof InitialFEN != "string" || typeof IsCaptureToHand != "boolean" || typeof BoardWidth != "number" || typeof BoardHeight != "number" || typeof CoordinateNotation!="number" || typeof AllowDrawingsOnBoard!="boolean" || typeof UseCustomGraphics != "boolean") {
             throw TypeError();
         }
         while (ContainerDivision.childNodes.length > 0) {
@@ -237,11 +240,15 @@ export class ChessgroundWidget {
             };
             PocketSize = pieceRoles.length;
         }
+        this.UseCustomGraphics = UseCustomGraphics;
         this.Container = ContainerDivision;
         this.ContainerWidth=0;
         this.ContainerHeight=0;
         this.Wrapper = document.createElement("div");
         this.Wrapper.classList.value = `chessground-wrapper board${BoardWidth}x${BoardHeight} merida blueboard`;
+        if (UseCustomGraphics) {
+            this.Wrapper.classList.value = `chessground-wrapper board${BoardWidth}x${BoardHeight} userdefined userdefinedboard`;
+        }
         this.PocketTopWrapper = document.createElement("div");
         this.PocketTopWrapper.classList.add("chessground-pocket-top-wrapper");
         this.PocketTopWrapper.classList.add("cg-wrap");
@@ -610,11 +617,17 @@ export class ChessgroundWidget {
         {
             classes.push("xiangqi-coords");
         }
-        if (PieceTheme) {
-            classes.push(PieceTheme);
+        if (this.UseCustomGraphics) {
+            classes.push("userdefined");
+            classes.push("userdefinedboard");
         }
-        if (BoardTheme) {
-            classes.push(BoardTheme);
+        else {
+            if (PieceTheme) {
+                classes.push(PieceTheme);
+            }
+            if (BoardTheme) {
+                classes.push(BoardTheme);
+            }
         }
         this.Wrapper.classList.value = classes.join(" ");
     }
