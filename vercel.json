@@ -22,11 +22,11 @@
         ]
      },
      {
-        "source": "/(.*).(avif|svg)",
+        "source": "/(.*).(avif|svg|png|jpg|jpeg)",
         "headers": [
         { 
            "key": "Cache-Control",
-           "value": "public,max-age=86400,must-revalidate,stale-while-revalidate=2419200"
+           "value": "public,max-age=604800,must-revalidate,stale-while-revalidate=2419200"
         }
         ]
      },
@@ -35,7 +35,7 @@
         "headers": [
         { 
            "key": "Cache-Control",
-           "value": "public,max-age=604800,must-revalidate,stale-while-revalidate=2419200"
+           "value": "public,max-age=2419200,must-revalidate,stale-while-revalidate=2419200"
         }
         ]
      }
