@@ -369,18 +369,18 @@ export class ChessgroundWidget {
         }
         let square_pixel_width = width / displaywidth;
         let square_pixel_height = height / displayheight;
-        let board_width = width;
-        let board_height = pocketsize > 0 ? square_pixel_height * (displayheight - 2) : height;
+        let board_width = square_pixel_width * this.BoardWidth;
+        let board_height = square_pixel_height * this.BoardHeight;
         let pocketdivattr = `width: ${square_pixel_width * pocketsize}px; height: ${square_pixel_height}px; --pocketLength: ${pocketsize}; --files: ${this.BoardWidth}; --ranks: ${this.BoardHeight}; --cg-width: ${board_width}px; --cg-height: ${height}px`;
         this.SquareDisplayWidth = square_pixel_width;
         this.SquareDisplayHeight = square_pixel_height;
         this.Wrapper.style.width = `${displaywidth * square_pixel_width}px`;
         this.Wrapper.style.height = `${displayheight * square_pixel_height}px`;
-        this.PocketTopWrapper.style.width = `${displaywidth * square_pixel_width}px`;
+        this.PocketTopWrapper.style.width = `${width}px`;
         this.PocketTopWrapper.style.height = `${square_pixel_height}px`;
-        this.BoardWrapper.style.width = `${board_width}px`;
+        this.BoardWrapper.style.width = `${width}px`;
         this.BoardWrapper.style.height = `${board_height}px`;
-        this.PocketBottomWrapper.style.width = `${displaywidth * square_pixel_width}px`;
+        this.PocketBottomWrapper.style.width = `${width}px`;
         this.PocketBottomWrapper.style.height = `${square_pixel_height}px`;
         this.BoardDivision.setAttribute("style", `width: ${board_width}px; height: ${board_height}px; --cg-width: ${board_width}px; --cg-height: ${board_height}px; --files: ${this.BoardWidth}; --ranks: ${this.BoardHeight}`);
         this.PocketTopDivision.setAttribute("style", pocketdivattr);
