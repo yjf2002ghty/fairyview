@@ -1,13 +1,13 @@
 ﻿# FairyView
-This is an attempt to have a simple PGN viewer for [Fairy-Stockfish](https://github.com/ianfab/Fairy-Stockfish) in the browser, using its [ffish.js](https://www.npmjs.com/package/ffish-es6) library, and the graphical [chessgroundx](https://github.com/gbtami/chessgroundx) library. It is based on [fairyground](https://github.com/ianfab/fairyground).
+This is an attempt to have a simple PGN viewer for [Fairy-Stockfish](https://github.com/ianfab/Fairy-Stockfish) in the browser, using its [ffish.js](https://www.npmjs.com/package/ffish-es6) library, and the graphical [chessgroundx](https://github.com/gbtami/chessgroundx) library.
 
-You can see it deployed at: https://fairyview.vercel.app/
+You can see it deployed at: https://fairyview.pages.dev/
 
 ## Usage
 
-Go to https://fairyview.vercel.app/linkgen.html and fill necessary fields to generate a link that can display the game. The fields are:
+Go to https://fairyview.pages.dev/linkgen.html and fill necessary fields to generate a link that can display the game. The fields are:
 
-- Webpage address (**Required**): The host and path to this page. You don't need to change this unless you want to use a FairyView instance not deployed at [https://fairyview.vercel.app/](https://fairyview.vercel.app/).
+- Webpage address (**Required**): The host and path to this page. You don't need to change this unless you want to use a FairyView instance not deployed at [https://fairyview.pages.dev/](https://fairyview.pages.dev/).
 
 - Custom CSS: You can provide a CSS file to change the appearance of FairyView, or provide your own graphics of pieces and board. Please refer to [CSS.md](./CSS.md) for more information.
 
