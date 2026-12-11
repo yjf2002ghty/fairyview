@@ -20,10 +20,10 @@
     "browserify": "^17.0.0",
     "clean-css": "^5.3.3",
     "esmify": "^2.1.1",
-    "html-minifier": "^4.0.0",
-    "prettier": "^3.2.5",
+    "html-minifier": "^5.5.2",
+    "prettier": "^3.10.2",
     "uglify-js": "^3.19.3",
-    "vercel": "^33.5.2",
+    "vercel": "^68.7.0",
     "watchify": "^4.0.0"
   }
 }
