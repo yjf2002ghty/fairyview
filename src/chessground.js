@@ -36,9 +36,6 @@ function highlightMoveOnBoard(moveturns, chessground, moves, colors, notepositio
         else if (color == "green") {
             notecolor = "#15781b";
         }
-        else if (color == "white") {
-            notecolor = "#ffffff";
-        }
         else {
             notecolor = "#000000";
         }
@@ -316,6 +313,18 @@ export class ChessgroundWidget {
             pocketRoles: PocketRoles,
             notation: CoordinateNotation,
         }, this.PocketTopDivision, this.PocketBottomDivision);
+        this.ChessgroundInstance.state.drawable.brushes.black = {
+            key: "k",
+            color: "#000000",
+            opacity: 1,
+            lineWidth: 10,
+        };
+        this.ChessgroundInstance.state.drawable.brushes.white = {
+            key: "w",
+            color: "#ffffff",
+            opacity: 1,
+            lineWidth: 10,
+        };
         if (PocketRoles == undefined) {
             this.PocketTopWrapper.classList.add("no-inital-pocket-piece");
             this.PocketBottomWrapper.classList.add("no-inital-pocket-piece");
@@ -441,6 +450,12 @@ export class ChessgroundWidget {
             }
             else if (note[0] == "B") {
                 color = "blue";
+            }
+            else if (note[0] == "W") {
+                color = "white";
+            }
+            else if (note[0] == "K") {
+                color = "black";
             }
             else {
                 continue;

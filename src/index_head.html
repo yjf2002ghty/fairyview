@@ -876,13 +876,13 @@
             -ms-user-select: none;
             user-select: none;
             opacity: 1;
-            font-size: 14px;
             font-weight: bold;
             font-family: "Arial";
         }
         .inner .cg-wrap coords {
+            --coord-size: min(calc(var(--cg-width) / var(--files, 8) * 0.3), calc(var(--cg-height) / var(--ranks, 8) * 0.3));
             z-index: 1;
-            font-size: min(2vw,2vh);
+            font-size: var(--coord-size);
             color: #000;
         }
         .cg-wrap.micro coords {
@@ -898,7 +898,7 @@
         .inner .cg-wrap coords.side {
             right: 0;
             padding-right: min(0.5vw,0.5vh);
-            width: min(2.5vw,2.5vh);
+            width: calc(1.5 * var(--coord-size));
         }
         .cg-wrap coords.side.black {
             flex-flow: column;
@@ -914,7 +914,7 @@
         }
         .inner .cg-wrap coords.bottom {
             bottom: 0;
-            height: min(2.5vw,2.5vh);
+            height: calc(1.5 * var(--coord-size));
         }
         .cg-wrap coords.top {
             top: -20px;
@@ -927,6 +927,7 @@
         }
         .inner .cg-wrap coords.top {
             top: 0;
+            height: calc(1.5 * var(--coord-size));
         }
         .cg-wrap coords.bottom.black {
             flex-flow: row-reverse;

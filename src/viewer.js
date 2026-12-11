@@ -334,6 +334,13 @@ export class ViewerWidget
                     util.convertSquareToChessgroundXKey(move[1]),
                 ];
             }
+            else if (move[0] == move[1] && move[3] != "")
+            {
+                lastmove = [
+                    util.convertSquareToChessgroundXKey(move[3]),
+                    util.convertSquareToChessgroundXKey(move[3]),
+                ];
+            }
             else
             {
                 lastmove = [
