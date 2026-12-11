@@ -198,6 +198,9 @@ export class FairyView
         }
         this.TitleWidget.SetEventSite(site);
         this.TitleWidget.SetAnalysisBoardURL(Config.AnalysisBoardURL);
+        this.TitleWidget.SetOpenWithPychessCallback(() => {
+            alert("This feature is currently work in progress (WIP)");
+        });
         if (Config.MouseScrollToMove)
         {
             this.ChessgroundWidget.SetBoardOnWheelEventCallback((event,num)=>{

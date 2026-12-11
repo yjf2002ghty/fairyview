@@ -43,9 +43,12 @@ export class TitleWidget
         this.GoToEventSite=document.createElement("a");
         this.GoToEventSite.classList.add("menu-element");
         this.GoToEventSite.textContent="Go to site of this game";
-        this.OpenAnalysisBoard = document.createElement("a");
-        this.OpenAnalysisBoard.classList.add("menu-element");
-        this.OpenAnalysisBoard.textContent = "Open analysis board";
+        this.OpenWithFairyground = document.createElement("a");
+        this.OpenWithFairyground.classList.add("menu-element");
+        this.OpenWithFairyground.textContent = "Open with fairyground";
+        this.OpenWithPychess = document.createElement("a");
+        this.OpenWithPychess.classList.add("menu-element");
+        this.OpenWithPychess.textContent = "Open with Pychess";
         this.GenerateNewLink=document.createElement("a");
         this.GenerateNewLink.classList.add("menu-element");
         this.GenerateNewLink.textContent="Create a PGN viewer of a new game"
@@ -60,7 +63,8 @@ export class TitleWidget
         this.Menu.appendChild(this.SaveINI);
         // this.Menu.appendChild(this.SaveImage);
         this.Menu.appendChild(this.GoToEventSite);
-        this.Menu.appendChild(this.OpenAnalysisBoard);
+        this.Menu.appendChild(this.OpenWithFairyground);
+        this.Menu.appendChild(this.OpenWithPychess);
         this.Menu.appendChild(document.createElement("hr"));
         this.Menu.appendChild(this.GenerateNewLink);
         this.Menu.appendChild(this.GoToGithub);
@@ -130,7 +134,7 @@ export class TitleWidget
             this.ShowMenu=false;
             this.Menu.style.display="none";
         }
-        else if (this.CopyFEN.contains(event.target) || this.CopySFEN.contains(event.target) || this.SavePGN.contains(event.target) || this.GenerateNewLink.contains(event.target) || this.GoToGithub.contains(event.target))
+        else if (this.CopyFEN.contains(event.target) || this.CopySFEN.contains(event.target) || this.SavePGN.contains(event.target) || this.OpenWithFairyground.contains(event.target) || this.OpenWithPychess.contains(event.target) || this.GenerateNewLink.contains(event.target) || this.GoToGithub.contains(event.target))
         {
             this.ShowMenu=false;
             this.Menu.style.display="none";
@@ -244,15 +248,24 @@ export class TitleWidget
         try {
             const url = new URL(BoardURL);
             if (url.protocol === "http:" || url.protocol === "https:") {
-                this.OpenAnalysisBoard.href = BoardURL;
+                this.OpenWithFairyground.href = BoardURL;
             }
             else {
-                this.Menu.removeChild(this.OpenAnalysisBoard);
-                this.OpenAnalysisBoard = null;
+                this.Menu.removeChild(this.OpenWithFairyground);
+                this.OpenWithFairyground = null;
             }
         } catch (err) {
-            this.Menu.removeChild(this.OpenAnalysisBoard);
-            this.OpenAnalysisBoard = null;
+            this.Menu.removeChild(this.OpenWithFairyground);
+            this.OpenWithFairyground = null;
         }
+    }
+
+    SetOpenWithPychessCallback(Callback)
+    {
+        if (typeof Callback!="function")
+        {
+            throw TypeError();
+        }
+        this.OpenWithPychess.onclick=Callback;
     }
 }
