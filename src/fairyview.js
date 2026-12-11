@@ -186,16 +186,16 @@ export class FairyView
                 window.alert("No PGN file loaded.");
             }
         });
-        this.TitleWidget.SetSaveINICallback(()=>{
-            if (Config.VariantsIni)
-            {
-                util.DownloadFile(Config.VariantsIni,"variants.ini","text/plain");
-            }
-            else
-            {
-                window.alert("No variant INI loaded.");
-            }
-        });
+        if (Config.VariantsIni)
+        {
+            this.TitleWidget.SetSaveINICallback(() => {
+                util.DownloadFile(Config.VariantsIni, "variants.ini", "text/plain");
+            });
+        }
+        else
+        {
+            this.TitleWidget.HideSaveINIOption();
+        }
         this.TitleWidget.SetEventSite(site);
         this.TitleWidget.SetAnalysisBoardURL(Config.AnalysisBoardURL);
         if (Config.MouseScrollToMove)

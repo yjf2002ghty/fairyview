@@ -130,10 +130,14 @@ export class TitleWidget
             this.ShowMenu=false;
             this.Menu.style.display="none";
         }
-        else if (this.CopyFEN.contains(event.target) || this.CopySFEN.contains(event.target) || this.SavePGN.contains(event.target) || this.SaveINI.contains(event.target) || this.GenerateNewLink.contains(event.target) || this.GoToGithub.contains(event.target))
+        else if (this.CopyFEN.contains(event.target) || this.CopySFEN.contains(event.target) || this.SavePGN.contains(event.target) || this.GenerateNewLink.contains(event.target) || this.GoToGithub.contains(event.target))
         {
             this.ShowMenu=false;
             this.Menu.style.display="none";
+        }
+        else if (this.SaveINI && this.SaveINI.contains(event.target)) {
+            this.ShowMenu = false;
+            this.Menu.style.display = "none";
         }
         else if (this.GoToEventSite && this.GoToEventSite.contains(event.target))
         {
@@ -185,6 +189,11 @@ export class TitleWidget
             throw TypeError();
         }
         this.SaveINI.onclick=Callback;
+    }
+
+    HideSaveINIOption() {
+        this.Menu.removeChild(this.SaveINI);
+        this.SaveINI = null;
     }
 
     // SetSaveImageCallback(Callback)
