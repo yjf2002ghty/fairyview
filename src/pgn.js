@@ -166,8 +166,7 @@ export var ParsePGNMovesToMoveTree=function(MovesText, Variant, IsFischerRandom,
     let initialmovenumber=parseInt(fenlist[fenlist.length-1]);
     let sidetomove=WHITE;
     if (isNaN(initialmovenumber)) {
-        console.error("Error parsing PGN: Illegal FEN: "+fen);
-        return null;
+        initialmovenumber = 1;
     }
     if (fenlist[1]=="b") {
         sidetomove=BLACK;

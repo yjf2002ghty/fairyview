@@ -438,7 +438,7 @@ export class ViewerWidget
         this.MoveElementList=[];
         let fenitems=FEN.split(BlankSplitter);
         let initialmoverround=(fenitems[1]=="b"?1:0);
-        let initialmovenumber=parseInt(fenitems.pop());
+        let initialmovenumber=parseInt(fenitems.pop()) || 1;
         movetree.SetInitialCondition(initialmovenumber,initialmoverround,2);
         let tmpboard=new ffishlib.ffish.Board(Variant,FEN,Is960);
         let i=0;
