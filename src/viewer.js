@@ -324,6 +324,7 @@ export class ViewerWidget
             }
         }
         let lastmove = [];
+        let destination_square = "";
         if (this.CurrentMove.Move.Move!="")
         {
             let move=util.parseUCIMove(this.CurrentMove.Move.Move);
@@ -333,6 +334,7 @@ export class ViewerWidget
                     move[0],
                     util.convertSquareToChessgroundXKey(move[1]),
                 ];
+                destination_square = move[1];
             }
             else if (move[0] == move[1] && move[3] != "")
             {
@@ -340,6 +342,7 @@ export class ViewerWidget
                     util.convertSquareToChessgroundXKey(move[3]),
                     util.convertSquareToChessgroundXKey(move[3]),
                 ];
+                destination_square = move[3];
             }
             else
             {
@@ -347,12 +350,14 @@ export class ViewerWidget
                     util.convertSquareToChessgroundXKey(move[0]),
                     util.convertSquareToChessgroundXKey(move[1]),
                 ];
+                destination_square = move[1];
             }
         }
         let checkedsquares=gamestate.CheckedSquares;
         let gameresult = gamestate.GameResult;
         let hiddenpieces=gamestate.HiddenPieces;
         let boardnotes="";
+        let movenotes = "";
         let index=0,indexend=0;
         index=this.CurrentMove.Move.TextAfter.indexOf("[%cal ");
         if (index>=0)
@@ -369,7 +374,16 @@ export class ViewerWidget
             indexend=this.CurrentMove.Move.TextAfter.indexOf("]",index+6);
             if (indexend>=0)
             {
-                boardnotes+=(","+this.CurrentMove.Move.TextAfter.substring(index+6,indexend).trim());
+                boardnotes += `,${this.CurrentMove.Move.TextAfter.substring(index+6,indexend).trim()}`;
+            }
+        }
+        index = this.CurrentMove.Move.TextAfter.indexOf("[%cml ");
+        if (index >= 0)
+        {
+            indexend = this.CurrentMove.Move.TextAfter.indexOf("]", index + 6);
+            if (indexend >= 0)
+            {
+                movenotes = this.CurrentMove.Move.TextAfter.substring(index+6, indexend).trim();
             }
         }
         let whitetime="",blacktime="",evaluation="";
@@ -425,7 +439,7 @@ export class ViewerWidget
                 }
             }
         }
-        Callback(currentfen,moverround,lastmove,checkedsquares,gameresult,evaluation,whitetime,blacktime,boardnotes,hiddenpieces);
+        Callback(currentfen, moverround, lastmove, checkedsquares, gameresult, evaluation, whitetime, blacktime, boardnotes, movenotes, hiddenpieces, this.CurrentMove.Move.Symbol, destination_square);
     }
 
     UpdateMoveListFromPGN(PGNMoves,Variant,FEN,Is960,Result,Notation,IsHalfMovePerLineMode,OnPositionChangeCallback)

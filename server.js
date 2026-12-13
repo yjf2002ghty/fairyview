@@ -118,6 +118,8 @@ app.use(function (req, res, next) {
               } else {
                 res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
                 res.setHeader("Cross-Origin-Embedder-Policy", "credentialless");
+                res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+                res.setHeader("Content-Security-Policy", "frame-ancestors *;");
                 //res.setHeader("Cache-Control", "no-store,no-cache,must-revalidate,post-check=0,pre-check=0");
                 next();
               }

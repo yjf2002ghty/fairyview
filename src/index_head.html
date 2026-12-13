@@ -718,6 +718,7 @@
         .cg-wrap {
             position: relative;
             display: block;
+            --coord-font-size: min(calc(var(--cg-width) / var(--files, 8) * 0.3), calc(var(--cg-height) / var(--ranks, 8) * 0.3));
         }
 
         cg-helper {
@@ -880,9 +881,8 @@
             font-family: "Arial";
         }
         .inner .cg-wrap coords {
-            --coord-size: min(calc(var(--cg-width) / var(--files, 8) * 0.3), calc(var(--cg-height) / var(--ranks, 8) * 0.3));
             z-index: 1;
-            font-size: var(--coord-size);
+            font-size: var(--coord-font-size);
             color: #000;
         }
         .cg-wrap.micro coords {
@@ -898,7 +898,7 @@
         .inner .cg-wrap coords.side {
             right: 0;
             padding-right: min(0.5vw,0.5vh);
-            width: calc(1.5 * var(--coord-size));
+            width: calc(1.5 * var(--coord-font-size));
         }
         .cg-wrap coords.side.black {
             flex-flow: column;
@@ -914,7 +914,7 @@
         }
         .inner .cg-wrap coords.bottom {
             bottom: 0;
-            height: calc(1.5 * var(--coord-size));
+            height: calc(1.5 * var(--coord-font-size));
         }
         .cg-wrap coords.top {
             top: -20px;
@@ -927,7 +927,7 @@
         }
         .inner .cg-wrap coords.top {
             top: 0;
-            height: calc(1.5 * var(--coord-size));
+            height: calc(1.5 * var(--coord-font-size));
         }
         .cg-wrap coords.bottom.black {
             flex-flow: row-reverse;
@@ -1084,15 +1084,40 @@
         cg-auto-pieces piece {
             opacity: 0.6;
         }
+
+        /* Symbols */
+        .cg-wrap .symbol-container {
+            position: absolute;
+            display: flex;
+            flex-direction: row-reverse;
+            transform: translate(50%, calc(-0.75 * var(--coord-font-size)));
+            width: fit-content;
+            height: fit-content;
+            z-index: 3;
+        }
+
+        .cg-wrap .symbol {
+            background-color: #888;
+            display: inline-flex;
+            color: #fff;
+            font-size: var(--coord-font-size);
+            border-radius: var(--coord-font-size);
+            width: calc(1.5 * var(--coord-font-size));
+            height: calc(1.5 * var(--coord-font-size));
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            text-wrap: nowrap;
+            overflow: visible;
+            box-shadow: calc(0.2 * var(--coord-font-size))
+                calc(0.2 * var(--coord-font-size)) calc(0.5 * var(--coord-font-size))
+                rgba(0, 0, 0, 0.5);
+        }
     </style>
     <style>
         /*
         *  PGN viewer UI CSS
         */
-
-        * {
-            overflow: hidden;
-        }
 
         :root {
             --bg: #f6f4ef;
@@ -1309,6 +1334,7 @@
         }
 
         div.evalbar-wrapper {
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1452,7 +1478,8 @@
 
         p.white-time.current-mover {
             background-color: #0000;
-            background: linear-gradient(90deg, var(--button-active-color), var(--bg-color) 50%);
+            background: linear-gradient(90deg, var(--accent), var(--bg-color) 50%);
+            color: var(--accent-ink);
         }
 
         p.black-time {
@@ -1464,7 +1491,8 @@
 
         p.black-time.current-mover {
             background-color: #0000;
-            background: linear-gradient(270deg, var(--button-active-color), var(--bg-color) 50%);
+            background: linear-gradient(270deg, var(--accent), var(--bg-color) 50%);
+            color: var(--accent-ink);
         }
 
         p.white-player-name {
@@ -1741,7 +1769,7 @@
         p.main-line-text-before, p.main-line-text-after {
             width: 100%;
             height: fit-content;
-            text-wrap: normal;
+            white-space: pre-wrap;
             text-align: left;
             font-size: min(2vw,2vh);
             border-top: min(0.25vw,0.25vh) solid var(--border-color);
@@ -1872,6 +1900,30 @@
             font-weight: bold;
             font-family: "Times New Roman", Georgia, Serif, Arial;
             white-space: nowrap;
+        }
+
+        .cg-wrap .symbol.nag-1 {
+            background-color: var(--good-move-color);
+        }
+
+        .cg-wrap .symbol.nag-2 {
+            background-color: var(--bad-move-color);
+        }
+
+        .cg-wrap .symbol.nag-3 {
+            background-color: var(--brilliant-move-color);
+        }
+
+        .cg-wrap .symbol.nag-4 {
+            background-color: var(--disastrous-move-color);
+        }
+
+        .cg-wrap .symbol.nag-5 {
+            background-color: var(--interesting-move-color);
+        }
+
+        .cg-wrap .symbol.nag-6 {
+            background-color: var(--dubious-move-color);
         }
     </style>
 </head>

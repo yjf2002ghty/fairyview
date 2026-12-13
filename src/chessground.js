@@ -1,9 +1,222 @@
 import { Chessground } from "chessgroundx";
 import * as pocketutil from "chessgroundx/pocket";
 import * as util from "./utility.js";
+import * as moveutil from "./move.js";
 
 const EmptyMap = new Map();
 const PreventDefaultKeys=["ArrowLeft","ArrowRight"];
+
+function updateInnerCoordinateColor(chessground, board_width, board_height) {
+    if (chessground == null || typeof board_width != "number" || typeof board_height != "number") {
+        throw TypeError();
+    }
+    const coordinateobj =
+        chessground.state.dom.elements.container.getElementsByTagName("coords");
+    let i, j;
+    let elem, childs;
+    for (i = 0; i < coordinateobj.length; i++) {
+        elem = coordinateobj[i];
+        if (elem instanceof HTMLElement) {
+            childs = elem.childNodes;
+            for (j = 0; j < childs.length; j++) {
+                childs.item(j).classList.remove("light");
+                childs.item(j).classList.remove("dark");
+            }
+        }
+    }
+    const size = {width: board_width, height: board_height};
+    let classes, styles;
+    let isblack = chessground.state.orientation == "black";
+    //If the parity of rank number and the parity of file number are the same, it's a dark square. Otherwise it's a light square.
+    for (i = 0; i < coordinateobj.length; i++) {
+        elem = coordinateobj[i];
+        if (elem instanceof HTMLElement) {
+            classes = elem.classList;
+            styles = window.getComputedStyle(elem);
+            if (classes.contains("bottom")) {
+                childs = elem.childNodes;
+                let startsdark = false;
+                if (styles.flexDirection == "row") {
+                    if (isblack) {
+                        //If the start square is a light square, the coordinate should start with dark color.
+                        if ((size.width & 1) != (size.height & 1)) {
+                            startsdark = true;
+                        }
+                    }
+                } else if (styles.flexDirection == "row-reverse") {
+                    if (isblack) {
+                        if (1 != (size.height & 1)) {
+                            startsdark = true;
+                        }
+                    } else {
+                        if ((size.width & 1) != 1) {
+                            startsdark = true;
+                        }
+                    }
+                }
+                if (startsdark) {
+                    for (j = 0; j < size.width; j++) {
+                        if (j & 1) {
+                            childs.item(j).classList.add("light");
+                        } else {
+                            childs.item(j).classList.add("dark");
+                        }
+                    }
+                } else {
+                    for (j = 0; j < size.width; j++) {
+                        if (j & 1) {
+                            childs.item(j).classList.add("dark");
+                        } else {
+                            childs.item(j).classList.add("light");
+                        }
+                    }
+                }
+            } else if (classes.contains("top")) {
+                childs = elem.childNodes;
+                let startsdark = false;
+                if (styles.flexDirection == "row") {
+                    if (isblack) {
+                        if ((size.width & 1) != 1) {
+                            startsdark = true;
+                        }
+                    } else {
+                        if (1 != (size.height & 1)) {
+                            startsdark = true;
+                        }
+                    }
+                } else if (styles.flexDirection == "row-reverse") {
+                    if (!isblack) {
+                        if ((size.width & 1) != (size.height & 1)) {
+                            startsdark = true;
+                        }
+                    }
+                }
+                if (startsdark) {
+                    for (j = 0; j < size.width; j++) {
+                        if (j & 1) {
+                            childs.item(j).classList.add("light");
+                        } else {
+                            childs.item(j).classList.add("dark");
+                        }
+                    }
+                } else {
+                    for (j = 0; j < size.width; j++) {
+                        if (j & 1) {
+                            childs.item(j).classList.add("dark");
+                        } else {
+                            childs.item(j).classList.add("light");
+                        }
+                    }
+                }
+            } else if (classes.contains("side")) {
+                childs = elem.childNodes;
+                let startsdark = false;
+                if (styles.flexDirection == "column") {
+                    if (!isblack) {
+                        if ((size.width & 1) != (size.height & 1)) {
+                            startsdark = true;
+                        }
+                    }
+                } else if (styles.flexDirection == "column-reverse") {
+                    if (isblack) {
+                        if (1 != (size.height & 1)) {
+                            startsdark = true;
+                        }
+                    } else {
+                        if ((size.width & 1) != 1) {
+                            startsdark = true;
+                        }
+                    }
+                }
+                if (startsdark) {
+                    for (j = 0; j < size.height; j++) {
+                        if (j & 1) {
+                            childs.item(j).classList.add("light");
+                        } else {
+                            childs.item(j).classList.add("dark");
+                        }
+                    }
+                } else {
+                    for (j = 0; j < size.height; j++) {
+                        if (j & 1) {
+                            childs.item(j).classList.add("dark");
+                        } else {
+                            childs.item(j).classList.add("light");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+function highlightSymbolOnBoard(
+    cg_wrap,
+    symbols,
+    square,
+    board_width,
+    board_height,
+    orientation,
+) {
+    if (
+        !(cg_wrap instanceof HTMLElement) ||
+        !Array.isArray(symbols) ||
+        typeof square != "string" ||
+        typeof board_width != "number" ||
+        typeof board_height != "number" ||
+        typeof orientation != "string"
+    ) {
+        throw TypeError();
+    }
+    const cg_container = cg_wrap.getElementsByTagName("cg-container")[0];
+    const file =
+        orientation == "white"
+            ? square.charCodeAt(0) - 97
+            : board_width - (square.charCodeAt(0) - 96);
+    const rank =
+        orientation == "white"
+            ? parseInt(square.substring(1)) - 1
+            : board_height - parseInt(square.substring(1));
+    if (!cg_container) {
+        return;
+    }
+    const cg_container_style = getComputedStyle(cg_container);
+    const cg_container_width = parseFloat(cg_container_style.width);
+    const cg_container_height = parseFloat(cg_container_style.height);
+    const symbol_container_top =
+        cg_container_height * ((board_height - 1 - rank) / board_height);
+    const symbol_container_right =
+        cg_container_width * ((board_width - 1 - file) / board_width);
+    const symbol_container =
+        cg_container.getElementsByClassName("symbol-container")[0];
+    if (symbol_container) {
+        symbol_container.remove();
+    }
+    if (symbols.length == 0) {
+        return;
+    }
+    let i = 0;
+    let symbol = "";
+    let nag = 0;
+    let new_symbol_container = document.createElement("div");
+    let symbol_element;
+    new_symbol_container.classList.add("symbol-container");
+    new_symbol_container.classList.add("inaccessable");
+    new_symbol_container.style.top = `${symbol_container_top}px`;
+    new_symbol_container.style.right = `${symbol_container_right}px`;
+    for (i = 0; i < symbols.length; i++) {
+        symbol = symbols[i].substring(1);
+        nag = parseInt(symbol);
+        if (nag >= 1 && nag <= moveutil.Symbols.length) {
+            symbol_element = document.createElement("p");
+            symbol_element.classList.add("symbol");
+            symbol_element.classList.add(`nag-${nag}`);
+            symbol_element.textContent = moveutil.Symbols[nag - 1];
+            new_symbol_container.appendChild(symbol_element);
+        }
+    }
+    cg_container.appendChild(new_symbol_container);
+}
 
 function highlightMoveOnBoard(moveturns, chessground, moves, colors, notepositions) {
     if (!(Array.isArray(moveturns)) || !(Array.isArray(moves)) || !(Array.isArray(colors)) || !(Array.isArray(notepositions)) || chessground == null) {
@@ -286,6 +499,8 @@ export class ChessgroundWidget {
 
         this.FEN=InitialFEN;
         this.LastMove="";
+        this.SymbolText = "";
+        this.SymbolSquare = "";
         this.ChessgroundInstance = Chessground(this.BoardDivision, {
             autoCastle: false,
             dimensions: { width: BoardWidth, height: BoardHeight },
@@ -330,6 +545,10 @@ export class ChessgroundWidget {
             this.PocketTopWrapper.classList.add("no-inital-pocket-piece");
             this.PocketBottomWrapper.classList.add("no-inital-pocket-piece");
         }
+
+        setTimeout(() => {
+            updateInnerCoordinateColor(this.ChessgroundInstance, this.BoardWidth, this.BoardHeight);
+        }, 20);
 
         this.OnWheelEventCallback=null;
         this.OnKeyEventCallback=null;
@@ -428,11 +647,12 @@ export class ChessgroundWidget {
         this.Wrapper.appendChild(div);
     }
 
-    ShowBoardNotes(BoardNotes, PreviousMoverRound) {
-        if (typeof BoardNotes != "string" || typeof PreviousMoverRound != "number") {
+    ShowBoardNotes(BoardNotes, PreviousMoverRound, MoveNotes) {
+        if (typeof BoardNotes != "string" || typeof PreviousMoverRound != "number" || typeof MoveNotes != "string") {
             throw TypeError();
         }
         let notes = BoardNotes.split(",");
+        let movenotes = MoveNotes.split(";");
         let i = 0;
         let color = "";
         let note = "";
@@ -470,7 +690,45 @@ export class ChessgroundWidget {
             note = note.substring(1);
             moveturns.push(moveturn);
             colors.push(color);
-            notepositions.push("TopRight")
+            notepositions.push("TopRight");
+            if (note.match(/[a-z][0-9]+/g).length == 1) {
+                moves.push("@" + note);
+            }
+            else {
+                moves.push(note);
+            }
+        }
+        for (i = 0; i < movenotes.length; i++) {
+            note = movenotes[i].trim();
+            if (note == "") {
+                continue;
+            }
+            if (note[1] == "Y") {
+                color = "yellow";
+            }
+            else if (note[1] == "G") {
+                color = "green";
+            }
+            else if (note[1] == "R") {
+                color = "red";
+            }
+            else if (note[1] == "B") {
+                color = "blue";
+            }
+            else if (note[1] == "W") {
+                color = "white";
+            }
+            else if (note[1] == "K") {
+                color = "black";
+            }
+            else {
+                continue;
+            }
+            
+            moveturns.push(note[0] == "0");
+            colors.push(color);
+            notepositions.push("TopRight");
+            note = note.substring(2);
             if (note.match(/[a-z][0-9]+/g).length == 1) {
                 moves.push("@" + note);
             }
@@ -479,6 +737,36 @@ export class ChessgroundWidget {
             }
         }
         highlightMoveOnBoard(moveturns, this.ChessgroundInstance, moves, colors, notepositions);
+    }
+
+    ShowSymbol(SymbolText, DestinationSquare) {
+        if (typeof SymbolText != "string" || typeof DestinationSquare != "string") {
+            throw TypeError();
+        }
+        if (moveutil.Symbols.includes(SymbolText) && DestinationSquare != "") {
+            this.SymbolText = SymbolText;
+            this.SymbolSquare = DestinationSquare;
+            highlightSymbolOnBoard(
+                this.BoardDivision,
+                [`$${moveutil.Symbols.indexOf(SymbolText) + 1}`],
+                DestinationSquare,
+                this.BoardWidth,
+                this.BoardHeight,
+                this.ChessgroundInstance.state.orientation,
+            );
+        }
+        else {
+            this.SymbolText = "";
+            this.SymbolSquare = "";
+            highlightSymbolOnBoard(
+                this.BoardDivision,
+                [],
+                "a1",
+                1,
+                1,
+                this.ChessgroundInstance.state.orientation,
+            );
+        }
     }
 
     RerenderPockets(FalseFEN) {
@@ -620,6 +908,12 @@ export class ChessgroundWidget {
             this.PocketTopWrapper.classList.remove("has-hidden-pocket-piece");
             this.PocketBottomWrapper.classList.remove("has-hidden-pocket-piece");
         }
+    }
+
+    FlipBoard() {
+        this.ChessgroundInstance.toggleOrientation();
+        updateInnerCoordinateColor(this.ChessgroundInstance, this.BoardWidth, this.BoardHeight);
+        this.ShowSymbol(this.SymbolText, this.SymbolSquare);
     }
 
     SetTheme(PieceTheme, BoardTheme) {

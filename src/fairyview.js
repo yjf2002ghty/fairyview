@@ -149,13 +149,14 @@ export class FairyView
         this.ViewerWidget=new viewerwidget.ViewerWidget(this.ViewerContainer,Config.ShowMoveHistory);
         // this.ChessgroundThemeDetector=new themeutil.ChessgroundThemeDetector(this.ChessgroundThemeDetectorContainer);
         if (!this.ViewerWidget.UpdateMoveListFromPGN(pgn.moves,this.Variant,this.FEN,this.Is960,this.GameResult,ffishlib.ffishnotationobjects[Config.Notation],Config.MoveHistoryStyle?true:false,
-            (FEN,PreviousMoverRound,LastMove,CheckedSquares,GameResult,Evaluation,WhiteTime,BlackTime,BoardNotes,HiddenPieces)=>
+            (FEN, PreviousMoverRound, LastMove, CheckedSquares, GameResult, Evaluation, WhiteTime, BlackTime, BoardNotes, MoveNotes, HiddenPieces, SymbolText, DestinationSquare) =>
             {
                 this.ChessgroundWidget.SetPosition(FEN,PreviousMoverRound,LastMove,CheckedSquares,GameResult,HiddenPieces);
                 this.GameInformationWidget.SetEvaluation(Evaluation);
                 this.GameInformationWidget.SetPreviousMoverRound(PreviousMoverRound);
                 this.GameInformationWidget.SetTime(WhiteTime,BlackTime);
-                this.ChessgroundWidget.ShowBoardNotes(BoardNotes,PreviousMoverRound);
+                this.ChessgroundWidget.ShowBoardNotes(BoardNotes, PreviousMoverRound, MoveNotes);
+                this.ChessgroundWidget.ShowSymbol(SymbolText, DestinationSquare);
                 this.ChessgroundWidget.SetTheme(this.Variant,this.Variant+"board");
             }
         ))
@@ -166,7 +167,7 @@ export class FairyView
         }
         this.GameInformationWidget.SetPlayerInformation(this.WhiteName,this.BlackName,this.WhiteElo,this.BlackElo);
         this.TitleWidget.SetFlipBoardCallback(()=>{
-            this.ChessgroundWidget.ChessgroundInstance.toggleOrientation();
+            this.ChessgroundWidget.FlipBoard();
             // this.ChessgroundThemeDetector.ToggleOrientation();
         });
         this.TitleWidget.SetTitle(this.Title);
@@ -314,9 +315,9 @@ export class FairyView
             titlecontainerheight=0;
             undertitledivheight=ContainerHeight;
         }
-        let leftpaneldivwidth=verticallayout?undertitledivwidth:0.7*undertitledivwidth;
+        let leftpaneldivwidth=verticallayout?undertitledivwidth:0.65*undertitledivwidth;
         let leftpaneldivheight=verticallayout?0.5*undertitledivheight:undertitledivheight;
-        let viewercontainerwidth=verticallayout?undertitledivwidth:0.3*undertitledivwidth;
+        let viewercontainerwidth=verticallayout?undertitledivwidth:0.35*undertitledivwidth;
         let viewercontainerheight=verticallayout?0.5*undertitledivheight:undertitledivheight;
         if (!this.ShowViewer)
         {
